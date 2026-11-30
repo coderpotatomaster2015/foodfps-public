@@ -15,7 +15,7 @@ For local development, copy `.env.example` to `.env.local` and supply the public
 ## Local development
 
 ```bash
-npm ci
+npm install
 npm run dev
 ```
 
