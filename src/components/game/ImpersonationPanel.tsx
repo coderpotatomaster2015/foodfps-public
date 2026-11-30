@@ -26,7 +26,7 @@ export const ImpersonationPanel = () => {
       localStorage.setItem("admin_impersonating", "true");
       localStorage.setItem("admin_impersonating_username", data.username || target);
       toast.success(`Now signed in as ${data.username || target}`);
-      window.location.href = "/";
+      window.location.href = import.meta.env.BASE_URL;
     } finally {
       setBusy(false);
     }

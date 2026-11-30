@@ -163,7 +163,7 @@ export const Auth = () => {
               password,
               options: {
                 data: { username: effectiveUsername },
-                emailRedirectTo: `${window.location.origin}/`,
+                emailRedirectTo: `${window.location.origin}${import.meta.env.BASE_URL}`,
               },
             }),
             8000,
@@ -222,7 +222,7 @@ export const Auth = () => {
     setLoading(true);
     try {
       const result = await lovable.auth.signInWithOAuth(provider, {
-        redirect_uri: window.location.origin,
+        redirect_uri: `${window.location.origin}${import.meta.env.BASE_URL}`,
       });
       if (result.error) {
         toast.error(isRetryableAuthError(result.error) ? RETRYABLE_AUTH_MESSAGE : "Sign-in failed. Please try again.");
