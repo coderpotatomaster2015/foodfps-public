@@ -5,7 +5,7 @@ import { Label } from "@/components/ui/label";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { Eye } from "lucide-react";
-import { isProtectedImpersonationTarget } from "../../../supabase/functions/_shared/impersonationPolicy";
+import { isProtectedImpersonationTarget } from "@/lib/impersonationPolicy";
 
 /** Owner Panel tab: signs the owner in as another player (server checks admin/owner rank). */
 export const ImpersonationPanel = () => {

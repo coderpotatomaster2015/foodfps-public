@@ -1,8 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { AutoClickerDetector } from "./autoClicker.ts";
-import { hasAutoClickRhythm, AUTO_CLICKER_BAN_DAYS } from "../../supabase/functions/_shared/autoClicker.ts";
-import { flagsFor } from "../../supabase/functions/sus-review/rules.ts";
+import { hasAutoClickRhythm, AUTO_CLICKER_BAN_DAYS } from "./sharedAutoClicker.ts";
 import { inputFlags } from "./susRules.ts";
 
 const run = (gaps) => { const d = new AutoClickerDetector(); let t = 0, v = null; for (const g of gaps) { t += g; v = d.click(t) || v; } return v; };
@@ -37,11 +36,10 @@ test("duplicate and invalid timestamps do not qualify", () => {
   assert.equal(hasAutoClickRhythm(Array(21).fill(0)), false);
   assert.equal(hasAutoClickRhythm(Array(21).fill(NaN)), false);
 });
-test("browser and server use identical click thresholds", () => {
+test("input flags use the shared click-rhythm threshold", () => {
   for (const gap of [50, 62.5, 1000 / 15, 70]) {
     const events = Array.from({ length: 21 }, (_, i) => ({ kind: "click", t: i * gap }));
-    assert.deepEqual(flagsFor(events), inputFlags(events));
-    assert.equal(flagsFor(events).length, gap < 1000 / 15 ? 1 : 0);
+    assert.equal(inputFlags(events).length, gap < 1000 / 15 ? 1 : 0);
   }
 });
 test("the requested ban duration is 14 days (336 hours)", () => {

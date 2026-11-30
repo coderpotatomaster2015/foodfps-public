@@ -1,5 +1,5 @@
-import { hasAutoClickRhythm, RHYTHM_SAMPLES } from "../../supabase/functions/_shared/autoClicker";
-export { RHYTHM_SAMPLES, RHYTHM_MAX_MEAN_MS, RHYTHM_MAX_VARIATION } from "../../supabase/functions/_shared/autoClicker";
+import { hasAutoClickRhythm, RHYTHM_SAMPLES } from "./sharedAutoClicker";
+export { RHYTHM_SAMPLES, RHYTHM_MAX_MEAN_MS, RHYTHM_MAX_VARIATION } from "./sharedAutoClicker";
 // Report a near-constant rhythm above 15 CPS; raw speed alone is not sufficient.
 export const COOLDOWN_MS = 30_000;
 

@@ -1,4 +1,4 @@
-import { hasAutoClickRhythm } from "../../supabase/functions/_shared/autoClicker";
+import { hasAutoClickRhythm } from "./sharedAutoClicker";
 export type SusEvent = { t: number; kind: "click" | "key" | "move"; key?: string; x?: number; y?: number };
 export function inputFlags(events: SusEvent[]) {
   const clicks = events.filter(e => e.kind === "click").map(e => e.t);
